@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Minha Cafeteria</title>
+    <link rel="icon" href="./icons/favicon.ico" type="image/x-icon">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            max-width: 720px;
+            margin: 0 auto;
+            padding: 24px 16px 48px;
+            color: #26211d;
+            background-color: #faf7f4;
+            line-height: 1.5;
+        }
+
+        .capa {
+            display: block;
+            width: 500px;
+            max-width: 100%;
+            height: auto;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+
+        h1, h2 {
+            font-family: 'Playfair Display', serif;
+            color: #3d2414;
+        }
+
+        h1 {
+            font-size: 2rem;
+            margin: 0 0 24px;
+        }
+
+        h2 {
+            font-size: 1.35rem;
+            margin: 0 0 16px;
+        }
+
+        .categoria, .promocao-dia {
+            margin-bottom: 32px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #e6ddd3;
+        }
+
+        .promocao-dia {
+            background-color: #f2ebe3;
+            padding: 16px;
+            border-radius: 10px;
+            border-bottom: none;
+        }
+
+        .foto-item {
+            display: block;
+            width: 100px;
+            height: 100px;
+            object-fit: cover;
+            border-radius: 8px;
+            margin-bottom: 10px;
+        }
+
+        .destaque-info {
+            margin: 20px 0 28px;
+            padding: 12px 16px;
+            background-color: #f2ebe3;
+            border-radius: 8px;
+        }
+
+        ul {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+
+        .item-cardapio {
+            margin-bottom: 16px;
+        }
+
+        .campo-assunto {
+            margin-top: 16px;
+        }
+
+        select {
+            display: block;
+            margin-top: 6px;
+            padding: 8px 12px;
+            border-radius: 6px;
+            border: 1px solid #cbbba8;
+            background-color: #ffffff;
+            font-family: inherit;
+            color: #26211d;
+        }
+
+        a {
+            color: #3d2414;
+            font-weight: 600;
+        }
+
+        footer {
+            margin-top: 28px;
+            padding-top: 16px;
+            border-top: 1px solid #e6ddd3;
+        }
+
+        address {
+            font-style: normal;
+            margin-top: 8px;
+        }
+    </style>
+</head>
+<body>
+    <img class="capa" src="./imagens/capacafe.png" alt="Balcão acolhedor da cafeteria com iluminação quente e prateleiras" width="500">
+
+    <h1>Bem-vindos à Cafeteria!</h1>
+
+    <section class="promocao-dia">
+        <h2>Promoção do Dia</h2>
+        <p><strong>Combo Especial do Dia:</strong> Café Latte + Torta de Limão por R$ 28,00.</p>
+    </section>
+
+    <div class="categoria">
+        <h2>Cafés e Bebidas</h2>
+        <ul>
+            <li class="item-cardapio">
+                <img class="foto-item" src="./imagens/expresso.png" alt="Cappuccino servido em xícara" width="100">
+                Cappuccino - R$ 15,00
+            </li>
+            <li class="item-cardapio">
+                <img class="foto-item" src="./imagens/expresso.png" alt="Café Expresso recém-tirado" width="100">
+                Café Expresso - R$ 8,00
+            </li>
+            <li class="item-cardapio">
+                <img class="foto-item" src="./imagens/latte.png" alt="Café Latte com leite vaporizado" width="100">
+                Café Latte - R$ 20,00
+            </li>
+            <li class="item-cardapio">
+                <img class="foto-item" src="./imagens/chocolatequente.png" alt="Caneca de Chocolate Quente cremoso" width="100">
+                Chocolate Quente - R$ 16,00
+            </li>
+            <li class="item-cardapio">
+                <img class="foto-item" src="./imagens/chagelado.png" alt="Copo de Chá Gelado refrescante" width="100">
+                Chá Gelado - R$ 10,00
+            </li>
+        </ul>
+    </div>
+
+    <div class="categoria">
+        <h2>Sobremesas</h2>
+        <ul>
+            <li class="item-cardapio">
+                <img class="foto-item" src="./imagens/bolochocolate.png" alt="Fatia de Bolo de Chocolate" width="100">
+                Bolo de Chocolate - R$ 14,00
+            </li>
+            <li class="item-cardapio">
+                <img class="foto-item" src="./imagens/cheesecake.png" alt="Fatia de Cheesecake de Frutas Vermelhas" width="100">
+                Cheesecake de Frutas Vermelhas - R$ 18,00
+            </li>
+            <li class="item-cardapio">
+                <img class="foto-item" src="./imagens/limao.png" alt="Fatia de Torta de Limão" width="100">
+                Torta de Limão - R$ 13,00
+            </li>
+            <li class="item-cardapio">
+                <img class="foto-item" src="./imagens/brownie.png" alt="Brownie com calda" width="100">
+                Brownie com Calda - R$ 15,00
+            </li>
+            <li class="item-cardapio">
+                <img class="foto-item" src="./imagens/maracuja.png" alt="Mousse de Maracujá" width="100">
+                Mousse de Maracujá - R$ 12,00
+            </li>
+        </ul>
+    </div>
+
+    <p class="destaque-info">
+        <strong>Atenção: todas as bebidas e sobremesas são preparadas na hora para manter o sabor e o frescor.</strong>
+    </p>
+
+    <p>
+        <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer">
+            Visite o Instagram da cafeteria.
+        </a>
+    </p>
+
+    <footer>
+        <h2>Contato e Localização:</h2>
+        <address>
+            Contato: (81) 98847-2835 | conradocavalcantii@cafeteriamodelo.com.br<br>
+            Rua das Ilusões, 144 - Bairro das Ilusões, Cidade Recife - PE
+        </address>
+
+        <div class="campo-assunto">
+            <label for="assunto">Assunto:</label>
+            <select id="assunto" name="assunto">
+                <option value="">Escolha um assunto</option>
+                <option value="cardapio">Dúvida sobre cardápio</option>
+                <option value="encomenda">Encomendas</option>
+                <option value="sugestao">Sugestões e elogios</option>
+            </select>
+        </div>
+    </footer>
+</body>
+</html>
