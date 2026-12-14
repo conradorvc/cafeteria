@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sobremesas - Caffved</title>
+    <link rel="icon" href="./icons/favicon.ico" type="image/x-icon">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+    <header>
+        <div class="nav-container">
+            <a href="index.html" class="logo-link">
+                <div class="logo">Caffved <span>{ coffee: &&; code: true; }</span></div>
+            </a>
+            <nav>
+                <a href="index.html">Início</a>
+                <a href="bebidas.html">Bebidas</a>
+                <a href="sobremesas.html" class="ativo">Sobremesas</a>
+                <a href="contato.html">Contato</a>
+                <button type="button" class="carrinho-header" id="btn-abrir-carrinho">
+                    🛒 Carrinho <span class="carrinho-contador" id="cart-count">0</span>
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section>
+            <h1>Sobremesas</h1>
+            <p class="subtitulo-pagina">Doces e sobremesas artesanais para dar aquela pausa merecida no código.</p>
+
+            <div class="grade-produtos">
+                <article class="card-produto" data-id="s1" data-nome="Torta de Chocolate" data-preco="15.00" data-img="./imagens/tortadechocolate.png">
+                    <div>
+                        <img class="foto-item" src="./imagens/tortadechocolate.png" alt="Fatia de Torta de Chocolate">
+                        <h4>Torta de Chocolate</h4>
+                        <p>Fatia macia e intensa de chocolate com cobertura cremosa.</p>
+                    </div>
+                    <div>
+                        <span class="preco">R$ 15,00</span>
+                        <button type="button" class="btn-comprar">Adicionar ao Carrinho</button>
+                    </div>
+                </article>
+
+                <article class="card-produto" data-id="s2" data-nome="Cheesecake" data-preco="18.00" data-img="./imagens/cheesecake.png">
+                    <div>
+                        <img class="foto-item" src="./imagens/cheesecake.png" alt="Fatia de Cheesecake">
+                        <h4>Cheesecake</h4>
+                        <p>Base crocante com creme suave e cobertura artesanal.</p>
+                    </div>
+                    <div>
+                        <span class="preco">R$ 18,00</span>
+                        <button type="button" class="btn-comprar">Adicionar ao Carrinho</button>
+                    </div>
+                </article>
+
+                <article class="card-produto" data-id="s3" data-nome="Torta de Limão" data-preco="13.00" data-img="./imagens/tortadelimao.png">
+                    <div>
+                        <img class="foto-item" src="./imagens/tortadelimao.png" alt="Fatia de Torta de Limão">
+                        <h4>Torta de Limão</h4>
+                        <p>Equilíbrio entre massa leve, recheio cítrico e cobertura cremosa.</p>
+                    </div>
+                    <div>
+                        <span class="preco">R$ 13,00</span>
+                        <button type="button" class="btn-comprar">Adicionar ao Carrinho</button>
+                    </div>
+                </article>
+
+                <article class="card-produto" data-id="s4" data-nome="Brownie com Calda" data-preco="15.00" data-img="./imagens/brownie.png">
+                    <div>
+                        <img class="foto-item" src="./imagens/brownie.png" alt="Fatia de Brownie com calda">
+                        <h4>Brownie com Calda</h4>
+                        <p>Brownie denso e chocolatudo servido com calda especial morna.</p>
+                    </div>
+                    <div>
+                        <span class="preco">R$ 15,00</span>
+                        <button type="button" class="btn-comprar">Adicionar ao Carrinho</button>
+                    </div>
+                </article>
+
+                <article class="card-produto" data-id="s5" data-nome="Mousse de Maracujá" data-preco="12.00" data-img="./imagens/moussemaracuja.png">
+                    <div>
+                        <img class="foto-item" src="./imagens/moussemaracuja.png" alt="Mousse de Maracujá">
+                        <h4>Mousse de Maracujá</h4>
+                        <p>Sobremesa aerada e refrescante com o sabor marcante do maracujá.</p>
+                    </div>
+                    <div>
+                        <span class="preco">R$ 12,00</span>
+                        <button type="button" class="btn-comprar">Adicionar ao Carrinho</button>
+                    </div>
+                </article>
+            </div>
+        </section>
+    </main>
+
+    <div class="carrinho-overlay" id="cart-overlay"></div>
+    <aside class="carrinho-modal" id="cart-modal" aria-label="Seu carrinho de compras">
+        <div class="carrinho-header-modal">
+            <h3>Seu Carrinho</h3>
+            <button type="button" class="btn-fechar-carrinho" id="btn-fechar-carrinho" aria-label="Fechar carrinho">&times;</button>
+        </div>
+        <div class="carrinho-itens" id="cart-items">
+            <p class="carrinho-vazio">Seu carrinho está vazio.</p>
+        </div>
+        <div class="carrinho-total-box">
+            <div class="carrinho-total-linha">
+                <span>Total:</span>
+                <span id="cart-total">R$ 0,00</span>
+            </div>
+            <button type="button" class="btn-finalizar" id="btn-checkout">Finalizar Pedido</button>
+        </div>
+    </aside>
+
+    <footer>
+        <div class="footer-container">
+            <div>
+                <h3>Caffved - Coffee && Code</h3>
+                <address>
+                    Rua das Ilusões, 144 - Bairro das Ilusões<br>
+                    CEP: 50000-000<br>
+                    Contato: (81) 98847-2835
+                </address>
+            </div>
+            <div>
+                <p>Horário: Segunda a Sábado, das 8h às 18h.</p>
+                <p>Caffved &copy; Projeto Educacional Senac.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="./js/script.js"></script>
+</body>
+</html>

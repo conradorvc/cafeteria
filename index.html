@@ -3,207 +3,127 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Minha Cafeteria</title>
+    <title>Caffved - Coffee && Code</title>
     <link rel="icon" href="./icons/favicon.ico" type="image/x-icon">
-
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-
-    <style>
-        body {
-            font-family: 'Plus Jakarta Sans', sans-serif;
-            max-width: 720px;
-            margin: 0 auto;
-            padding: 24px 16px 48px;
-            color: #26211d;
-            background-color: #faf7f4;
-            line-height: 1.5;
-        }
-
-        .capa {
-            display: block;
-            width: 500px;
-            max-width: 100%;
-            height: auto;
-            border-radius: 10px;
-            margin-bottom: 20px;
-        }
-
-        h1, h2 {
-            font-family: 'Playfair Display', serif;
-            color: #3d2414;
-        }
-
-        h1 {
-            font-size: 2rem;
-            margin: 0 0 24px;
-        }
-
-        h2 {
-            font-size: 1.35rem;
-            margin: 0 0 16px;
-        }
-
-        .categoria, .promocao-dia {
-            margin-bottom: 32px;
-            padding-bottom: 20px;
-            border-bottom: 1px solid #e6ddd3;
-        }
-
-        .promocao-dia {
-            background-color: #f2ebe3;
-            padding: 16px;
-            border-radius: 10px;
-            border-bottom: none;
-        }
-
-        .foto-item {
-            display: block;
-            width: 100px;
-            height: 100px;
-            object-fit: cover;
-            border-radius: 8px;
-            margin-bottom: 10px;
-        }
-
-        .destaque-info {
-            margin: 20px 0 28px;
-            padding: 12px 16px;
-            background-color: #f2ebe3;
-            border-radius: 8px;
-        }
-
-        ul {
-            list-style: none;
-            margin: 0;
-            padding: 0;
-        }
-
-        .item-cardapio {
-            margin-bottom: 16px;
-        }
-
-        .campo-assunto {
-            margin-top: 16px;
-        }
-
-        select {
-            display: block;
-            margin-top: 6px;
-            padding: 8px 12px;
-            border-radius: 6px;
-            border: 1px solid #cbbba8;
-            background-color: #ffffff;
-            font-family: inherit;
-            color: #26211d;
-        }
-
-        a {
-            color: #3d2414;
-            font-weight: 600;
-        }
-
-        footer {
-            margin-top: 28px;
-            padding-top: 16px;
-            border-top: 1px solid #e6ddd3;
-        }
-
-        address {
-            font-style: normal;
-            margin-top: 8px;
-        }
-    </style>
+    <link rel="stylesheet" href="./css/style.css">
 </head>
 <body>
-    <img class="capa" src="./imagens/capacafe.png" alt="Balcão acolhedor da cafeteria com iluminação quente e prateleiras" width="500">
+    <header>
+        <div class="nav-container">
+            <a href="index.html" class="logo-link">
+                <div class="logo">Caffved <span>{ coffee: &&; code: true; }</span></div>
+            </a>
+            <nav>
+                <a href="index.html" class="ativo">Início</a>
+                <a href="bebidas.html">Bebidas</a>
+                <a href="sobremesas.html">Sobremesas</a>
+                <a href="contato.html">Contato</a>
+                <button type="button" class="carrinho-header" id="btn-abrir-carrinho">
+                    🛒 Carrinho <span class="carrinho-contador" id="cart-count">0</span>
+                </button>
+            </nav>
+        </div>
+    </header>
 
-    <h1>Bem-vindos à Cafeteria!</h1>
+    <main>
+        <section class="carrossel" aria-label="Promoções do Dia">
+            <div class="slides">
+                <div class="slide ativo">
+                    <img src="./imagens/cafeexpresso.png" alt="Café expresso com brownie">
+                    <div class="slide-conteudo">
+                        <span class="badge-promo">Combo Debugger</span>
+                        <h2>Expresso + Brownie com Calda</h2>
+                        <p>A energia que faltava para resolver aquele bug persistente.</p>
+                        <span class="preco-promo">R$ 19,90</span>
+                    </div>
+                </div>
+                <div class="slide">
+                    <img src="./imagens/cafelatte.png" alt="Café Latte com fatia de torta de limão">
+                    <div class="slide-conteudo">
+                        <span class="badge-promo">Git Push Combo</span>
+                        <h2>Café Latte + Torta de Limão</h2>
+                        <p>Comemore o deploy de hoje com a nossa combinação mais pedida.</p>
+                        <span class="preco-promo">R$ 28,00</span>
+                    </div>
+                </div>
+                <div class="slide">
+                    <img src="./imagens/chocolatequente.png" alt="Chocolate Quente com torta de chocolate">
+                    <div class="slide-conteudo">
+                        <span class="badge-promo">Hackathon Break</span>
+                        <h2>Chocolate Quente + Torta de Chocolate</h2>
+                        <p>Combustível ideal para as longas sessões de desenvolvimento.</p>
+                        <span class="preco-promo">R$ 25,00</span>
+                    </div>
+                </div>
+            </div>
+            <button type="button" class="carrossel-btn anterior" aria-label="Anterior">&#10094;</button>
+            <button type="button" class="carrossel-btn proximo" aria-label="Próximo">&#10095;</button>
+        </section>
 
-    <section class="promocao-dia">
-        <h2>Promoção do Dia</h2>
-        <p><strong>Combo Especial do Dia:</strong> Café Latte + Torta de Limão por R$ 28,00.</p>
-    </section>
+        <section class="hero-caffevd">
+            <div>
+                <h2>Bem-vindos à Caffved!</h2>
+                <p>O ponto de encontro oficial dos desenvolvedores e profissionais de tecnologia.</p>
+                <p>Aqui, o café é de especialidade, a conexão é rápida e o ambiente foi pensado para estudar, conversar e construir projetos com conforto.</p>
+            </div>
+            <img class="capa-original" src="./imagens/capacafe.png" alt="Ambiente interno da cafeteria Caffved - Coffee && Code">
+        </section>
 
-    <div class="categoria">
-        <h2>Cafés e Bebidas</h2>
-        <ul>
-            <li class="item-cardapio">
-                <img class="foto-item" src="./imagens/expresso.png" alt="Cappuccino servido em xícara" width="100">
-                Cappuccino - R$ 15,00
-            </li>
-            <li class="item-cardapio">
-                <img class="foto-item" src="./imagens/expresso.png" alt="Café Expresso recém-tirado" width="100">
-                Café Expresso - R$ 8,00
-            </li>
-            <li class="item-cardapio">
-                <img class="foto-item" src="./imagens/latte.png" alt="Café Latte com leite vaporizado" width="100">
-                Café Latte - R$ 20,00
-            </li>
-            <li class="item-cardapio">
-                <img class="foto-item" src="./imagens/chocolatequente.png" alt="Caneca de Chocolate Quente cremoso" width="100">
-                Chocolate Quente - R$ 16,00
-            </li>
-            <li class="item-cardapio">
-                <img class="foto-item" src="./imagens/chagelado.png" alt="Copo de Chá Gelado refrescante" width="100">
-                Chá Gelado - R$ 10,00
-            </li>
-        </ul>
-    </div>
+        <section>
+            <h2>Navegue pelas Categorias</h2>
+            <div class="categorias-grid">
+                <div class="card-categoria">
+                    <h3>Cafés e Bebidas</h3>
+                    <p>Espressos, cafés pretos, lattes, chocolates quentes, chás e pão de queijo para manter o foco.</p>
+                    <a href="bebidas.html" class="btn-categoria">Ver Bebidas</a>
+                </div>
+                <div class="card-categoria">
+                    <h3>Sobremesas</h3>
+                    <p>Tortas, cheesecakes, brownies e mousses preparados na hora.</p>
+                    <a href="sobremesas.html" class="btn-categoria">Ver Sobremesas</a>
+                </div>
+            </div>
+        </section>
+    </main>
 
-    <div class="categoria">
-        <h2>Sobremesas</h2>
-        <ul>
-            <li class="item-cardapio">
-                <img class="foto-item" src="./imagens/bolochocolate.png" alt="Fatia de Bolo de Chocolate" width="100">
-                Bolo de Chocolate - R$ 14,00
-            </li>
-            <li class="item-cardapio">
-                <img class="foto-item" src="./imagens/cheesecake.png" alt="Fatia de Cheesecake de Frutas Vermelhas" width="100">
-                Cheesecake de Frutas Vermelhas - R$ 18,00
-            </li>
-            <li class="item-cardapio">
-                <img class="foto-item" src="./imagens/limao.png" alt="Fatia de Torta de Limão" width="100">
-                Torta de Limão - R$ 13,00
-            </li>
-            <li class="item-cardapio">
-                <img class="foto-item" src="./imagens/brownie.png" alt="Brownie com calda" width="100">
-                Brownie com Calda - R$ 15,00
-            </li>
-            <li class="item-cardapio">
-                <img class="foto-item" src="./imagens/maracuja.png" alt="Mousse de Maracujá" width="100">
-                Mousse de Maracujá - R$ 12,00
-            </li>
-        </ul>
-    </div>
-
-    <p class="destaque-info">
-        <strong>Atenção: todas as bebidas e sobremesas são preparadas na hora para manter o sabor e o frescor.</strong>
-    </p>
-
-    <p>
-        <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer">
-            Visite o Instagram da cafeteria.
-        </a>
-    </p>
+    <div class="carrinho-overlay" id="cart-overlay"></div>
+    <aside class="carrinho-modal" id="cart-modal" aria-label="Seu carrinho de compras">
+        <div class="carrinho-header-modal">
+            <h3>Seu Carrinho</h3>
+            <button type="button" class="btn-fechar-carrinho" id="btn-fechar-carrinho" aria-label="Fechar carrinho">&times;</button>
+        </div>
+        <div class="carrinho-itens" id="cart-items">
+            <p class="carrinho-vazio">Seu carrinho está vazio.</p>
+        </div>
+        <div class="carrinho-total-box">
+            <div class="carrinho-total-linha">
+                <span>Total:</span>
+                <span id="cart-total">R$ 0,00</span>
+            </div>
+            <button type="button" class="btn-finalizar" id="btn-checkout">Finalizar Pedido</button>
+        </div>
+    </aside>
 
     <footer>
-        <h2>Contato e Localização:</h2>
-        <address>
-            Contato: (81) 98847-2835 | conradocavalcantii@cafeteriamodelo.com.br<br>
-            Rua das Ilusões, 144 - Bairro das Ilusões, Cidade Recife - PE
-        </address>
-
-        <div class="campo-assunto">
-            <label for="assunto">Assunto:</label>
-            <select id="assunto" name="assunto">
-                <option value="">Escolha um assunto</option>
-                <option value="cardapio">Dúvida sobre cardápio</option>
-                <option value="encomenda">Encomendas</option>
-                <option value="sugestao">Sugestões e elogios</option>
-            </select>
+        <div class="footer-container">
+            <div>
+                <h3>Caffved - Coffee && Code</h3>
+                <address>
+                    Rua das Ilusões, 144 - Bairro das Ilusões<br>
+                    CEP: 50000-000<br>
+                    Contato: (81) 98847-2835
+                </address>
+            </div>
+            <div>
+                <p>Horário: Segunda a Sábado, das 8h às 18h.</p>
+                <p>Caffved &copy; Projeto Educacional Senac.</p>
+            </div>
         </div>
     </footer>
+
+    <script src="./js/script.js"></script>
 </body>
 </html>

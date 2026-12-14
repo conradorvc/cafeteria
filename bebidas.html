@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bebidas - Caffved</title>
+    <link rel="icon" href="./icons/favicon.ico" type="image/x-icon">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+    <header>
+        <div class="nav-container">
+            <a href="index.html" class="logo-link">
+                <div class="logo">Caffved <span>{ coffee: &&; code: true; }</span></div>
+            </a>
+            <nav>
+                <a href="index.html">Início</a>
+                <a href="bebidas.html" class="ativo">Bebidas</a>
+                <a href="sobremesas.html">Sobremesas</a>
+                <a href="contato.html">Contato</a>
+                <button type="button" class="carrinho-header" id="btn-abrir-carrinho">
+                    🛒 Carrinho <span class="carrinho-contador" id="cart-count">0</span>
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section>
+            <h1>Cafés, Bebidas e Acompanhamentos</h1>
+            <p class="subtitulo-pagina">Nossa seleção de cafés artesanais, bebidas refrescantes e acompanhamentos para acompanhar seu trabalho.</p>
+
+            <div class="grade-produtos">
+                <article class="card-produto" data-id="b1" data-nome="Café Expresso" data-preco="8.00" data-img="./imagens/cafeexpresso.png">
+                    <div>
+                        <img class="foto-item" src="./imagens/cafeexpresso.png" alt="Café Expresso recém-tirado">
+                        <h4>Café Expresso</h4>
+                        <p>Café curto, encorpado e aromático, tirado na hora.</p>
+                    </div>
+                    <div>
+                        <span class="preco">R$ 8,00</span>
+                        <button type="button" class="btn-comprar">Adicionar ao Carrinho</button>
+                    </div>
+                </article>
+
+                <article class="card-produto" data-id="b2" data-nome="Café Preto" data-preco="7.00" data-img="./imagens/cafepreto.png">
+                    <div>
+                        <img class="foto-item" src="./imagens/cafepreto.png" alt="Xícara de Café Preto coado">
+                        <h4>Café Preto</h4>
+                        <p>Café coado na hora, limpo e equilibrado para longas horas de código.</p>
+                    </div>
+                    <div>
+                        <span class="preco">R$ 7,00</span>
+                        <button type="button" class="btn-comprar">Adicionar ao Carrinho</button>
+                    </div>
+                </article>
+
+                <article class="card-produto" data-id="b3" data-nome="Café Latte" data-preco="20.00" data-img="./imagens/cafelatte.png">
+                    <div>
+                        <img class="foto-item" src="./imagens/cafelatte.png" alt="Café Latte com leite vaporizado">
+                        <h4>Café Latte</h4>
+                        <p>Espresso equilibrado com bastante leite cremoso para acompanhar o dia.</p>
+                    </div>
+                    <div>
+                        <span class="preco">R$ 20,00</span>
+                        <button type="button" class="btn-comprar">Adicionar ao Carrinho</button>
+                    </div>
+                </article>
+
+                <article class="card-produto" data-id="b4" data-nome="Chocolate Quente" data-preco="16.00" data-img="./imagens/chocolatequente.png">
+                    <div>
+                        <img class="foto-item" src="./imagens/chocolatequente.png" alt="Caneca de Chocolate Quente cremoso">
+                        <h4>Chocolate Quente</h4>
+                        <p>Bebida quente e encorpada feita com chocolate cremoso artesanal.</p>
+                    </div>
+                    <div>
+                        <span class="preco">R$ 16,00</span>
+                        <button type="button" class="btn-comprar">Adicionar ao Carrinho</button>
+                    </div>
+                </article>
+
+                <article class="card-produto" data-id="b5" data-nome="Chá Gelado" data-preco="10.00" data-img="./imagens/chagelado.png">
+                    <div>
+                        <img class="foto-item" src="./imagens/chagelado.png" alt="Copo de Chá Gelado refrescante">
+                        <h4>Chá Gelado</h4>
+                        <p>Opção leve e refrescante, servida bem gelada.</p>
+                    </div>
+                    <div>
+                        <span class="preco">R$ 10,00</span>
+                        <button type="button" class="btn-comprar">Adicionar ao Carrinho</button>
+                    </div>
+                </article>
+
+                <article class="card-produto" data-id="b6" data-nome="Chá de Hibisco" data-preco="11.00" data-img="./imagens/chahibisco.png">
+                    <div>
+                        <img class="foto-item" src="./imagens/chahibisco.png" alt="Copo de Chá de Hibisco">
+                        <h4>Chá de Hibisco</h4>
+                        <p>Infusão aromática com toque frutado e levemente cítrico.</p>
+                    </div>
+                    <div>
+                        <span class="preco">R$ 11,00</span>
+                        <button type="button" class="btn-comprar">Adicionar ao Carrinho</button>
+                    </div>
+                </article>
+
+                <article class="card-produto" data-id="b7" data-nome="Pão de Queijo" data-preco="9.00" data-img="./imagens/paodequeijo.png">
+                    <div>
+                        <img class="foto-item" src="./imagens/paodequeijo.png" alt="Porção de Pão de Queijo quentinho">
+                        <h4>Pão de Queijo</h4>
+                        <p>Clássico quentinho com casquinha leve e interior macio.</p>
+                    </div>
+                    <div>
+                        <span class="preco">R$ 9,00</span>
+                        <button type="button" class="btn-comprar">Adicionar ao Carrinho</button>
+                    </div>
+                </article>
+            </div>
+        </section>
+    </main>
+
+    <div class="carrinho-overlay" id="cart-overlay"></div>
+    <aside class="carrinho-modal" id="cart-modal" aria-label="Seu carrinho de compras">
+        <div class="carrinho-header-modal">
+            <h3>Seu Carrinho</h3>
+            <button type="button" class="btn-fechar-carrinho" id="btn-fechar-carrinho" aria-label="Fechar carrinho">&times;</button>
+        </div>
+        <div class="carrinho-itens" id="cart-items">
+            <p class="carrinho-vazio">Seu carrinho está vazio.</p>
+        </div>
+        <div class="carrinho-total-box">
+            <div class="carrinho-total-linha">
+                <span>Total:</span>
+                <span id="cart-total">R$ 0,00</span>
+            </div>
+            <button type="button" class="btn-finalizar" id="btn-checkout">Finalizar Pedido</button>
+        </div>
+    </aside>
+
+    <footer>
+        <div class="footer-container">
+            <div>
+                <h3>Caffved - Coffee && Code</h3>
+                <address>
+                    Rua das Ilusões, 144 - Bairro das Ilusões<br>
+                    CEP: 50000-000<br>
+                    Contato: (81) 98847-2835
+                </address>
+            </div>
+            <div>
+                <p>Horário: Segunda a Sábado, das 8h às 18h.</p>
+                <p>Caffved &copy; Projeto Educacional Senac.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="./js/script.js"></script>
+</body>
+</html>

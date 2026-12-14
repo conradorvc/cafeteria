@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contato - Caffved</title>
+    <link rel="icon" href="./icons/favicon.ico" type="image/x-icon">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+    <header>
+        <div class="nav-container">
+            <a href="index.html" class="logo-link">
+                <div class="logo">Caffved <span>{ coffee: &&; code: true; }</span></div>
+            </a>
+            <nav>
+                <a href="index.html">Início</a>
+                <a href="bebidas.html">Bebidas</a>
+                <a href="sobremesas.html">Sobremesas</a>
+                <a href="contato.html" class="ativo">Contato</a>
+                <button type="button" class="carrinho-header" id="btn-abrir-carrinho">
+                    🛒 Carrinho <span class="carrinho-contador" id="cart-count">0</span>
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section>
+            <h1 class="contato-intro">Fale Conosco</h1>
+            <p class="contato-subtitulo">
+                Dúvidas, sugestões ou pedidos? Envie sua mensagem para o time da Caffved!
+            </p>
+
+            <div class="form-box">
+                <form id="form-contato">
+                    <div>
+                        <label for="nome">Nome:</label>
+                        <input type="text" id="nome" name="nome" placeholder="Seu nome completo" required>
+                    </div>
+
+                    <div>
+                        <label for="email">E-mail:</label>
+                        <input type="email" id="email" name="email" placeholder="seuemail@exemplo.com" required>
+                    </div>
+
+                    <div>
+                        <label for="assunto">Assunto:</label>
+                        <select id="assunto" name="assunto" required>
+                            <option value="">Escolha uma opção</option>
+                            <option value="cardapio">Dúvida sobre o cardápio</option>
+                            <option value="encomenda">Encomendas e eventos</option>
+                            <option value="sugestao">Sugestões e feedbacks</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label for="mensagem">Mensagem:</label>
+                        <textarea id="mensagem" name="mensagem" rows="5" placeholder="Digite sua mensagem aqui..." required></textarea>
+                    </div>
+
+                    <button class="btn-enviar" type="submit">Enviar Mensagem</button>
+                    <p id="feedback-form" class="feedback-form" aria-live="polite"></p>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <div class="carrinho-overlay" id="cart-overlay"></div>
+    <aside class="carrinho-modal" id="cart-modal" aria-label="Seu carrinho de compras">
+        <div class="carrinho-header-modal">
+            <h3>Seu Carrinho</h3>
+            <button type="button" class="btn-fechar-carrinho" id="btn-fechar-carrinho" aria-label="Fechar carrinho">&times;</button>
+        </div>
+        <div class="carrinho-itens" id="cart-items">
+            <p class="carrinho-vazio">Seu carrinho está vazio.</p>
+        </div>
+        <div class="carrinho-total-box">
+            <div class="carrinho-total-linha">
+                <span>Total:</span>
+                <span id="cart-total">R$ 0,00</span>
+            </div>
+            <button type="button" class="btn-finalizar" id="btn-checkout">Finalizar Pedido</button>
+        </div>
+    </aside>
+
+    <footer>
+        <div class="footer-container">
+            <div>
+                <h3>Caffved - Coffee && Code</h3>
+                <address>
+                    Rua das Ilusões, 144 - Bairro das Ilusões<br>
+                    CEP: 50000-000<br>
+                    Contato: (81) 98847-2835
+                </address>
+            </div>
+            <div>
+                <p>Horário: Segunda a Sábado, das 8h às 18h.</p>
+                <p>Caffved &copy; Projeto Educacional Senac.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="./js/script.js"></script>
+</body>
+</html>
