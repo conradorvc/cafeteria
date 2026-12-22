@@ -5,10 +5,31 @@
 }
 
 body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
     font-family: 'Plus Jakarta Sans', sans-serif;
     background-color: #fcfaf7;
     color: #241d18;
     line-height: 1.6;
+}
+
+.pular-conteudo {
+    position: absolute;
+    left: -9999px;
+    top: 0;
+    background-color: #d97724;
+    color: #ffffff;
+    padding: 10px 16px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: 600;
+    z-index: 3000;
+}
+
+.pular-conteudo:focus {
+    left: 16px;
+    top: 16px;
 }
 
 /* Cabeçalho e Navegação: Café (#20130b) + Tech Navy (#121921) + Âmbar (#d97724) */
@@ -63,7 +84,7 @@ nav a {
     font-size: 0.95rem;
     padding: 6px 12px;
     border-radius: 6px;
-    transition: all 0.2s;
+    transition: background-color 0.2s, color 0.2s;
 }
 
 nav a:hover,
@@ -104,6 +125,8 @@ nav a.ativo {
 
 /* Conteúdo Principal */
 main {
+    flex: 1 0 auto;
+    width: 100%;
     max-width: 1020px;
     margin: 0 auto;
     padding: 28px 20px 60px;
@@ -229,8 +252,8 @@ section {
     right: 14px;
 }
 
-/* Apresentação Caffved */
-.hero-caffevd {
+/* Apresentação COFFVED */
+.hero-coffved {
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 32px;
@@ -242,11 +265,11 @@ section {
     margin-bottom: 36px;
 }
 
-.hero-caffevd h2 {
+.hero-coffved h2 {
     color: #ffffff;
 }
 
-.hero-caffevd p {
+.hero-coffved p {
     color: #cbd5e1;
     font-size: 0.95rem;
     margin-bottom: 10px;
@@ -273,6 +296,10 @@ section {
     border-radius: 12px;
     padding: 24px;
     text-align: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
     transition: transform 0.2s, box-shadow 0.2s;
 }
 
@@ -289,7 +316,7 @@ section {
     padding: 10px 20px;
     border-radius: 8px;
     font-weight: 600;
-    margin-top: 14px;
+    margin-top: 18px;
     transition: background-color 0.2s;
 }
 
@@ -341,7 +368,7 @@ section {
 .preco {
     font-size: 1.1rem;
     font-weight: 700;
-    color: #d97724;
+    color: #b45a12;
     display: block;
 }
 
@@ -430,7 +457,7 @@ section {
 
 .carrinho-vazio {
     text-align: center;
-    color: #777;
+    color: #6b625b;
     margin-top: 24px;
 }
 
@@ -461,7 +488,7 @@ section {
 
 .item-carrinho-info span {
     font-size: 0.85rem;
-    color: #d97724;
+    color: #b45a12;
     font-weight: 700;
 }
 
@@ -485,6 +512,18 @@ section {
     padding: 20px;
     background-color: #fcfaf7;
     border-top: 1px solid #e8e1da;
+}
+
+.feedback-carrinho {
+    min-height: 20px;
+    margin-bottom: 10px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: #2c6e49;
+}
+
+.feedback-carrinho.alerta {
+    color: #9b2c2c;
 }
 
 .carrinho-total-linha {
@@ -585,11 +624,11 @@ input:focus, select:focus, textarea:focus {
 
 /* Rodapé */
 footer {
+    margin-top: auto;
     background-color: #121921;
     color: #cbd5e1;
     padding: 36px 20px;
     border-top: 4px solid #d97724;
-    margin-top: 40px;
 }
 
 .footer-container {
@@ -613,7 +652,7 @@ address {
 }
 
 @media (max-width: 768px) {
-    .hero-caffevd {
+    .hero-coffved {
         grid-template-columns: 1fr;
     }
 

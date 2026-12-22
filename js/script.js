@@ -45,7 +45,16 @@ if (formContato && feedbackForm) {
 }
 
 // Carrinho de Compras com persistência via localStorage
-let carrinho = JSON.parse(localStorage.getItem('carrinho_caffved')) || [];
+function carregarCarrinhoSalvo() {
+    try {
+        const dados = JSON.parse(localStorage.getItem('carrinho_coffved'));
+        return Array.isArray(dados) ? dados : [];
+    } catch {
+        return [];
+    }
+}
+
+let carrinho = carregarCarrinhoSalvo();
 
 const cartCount = document.getElementById('cart-count');
 const cartModal = document.getElementById('cart-modal');
@@ -55,11 +64,22 @@ const btnFecharCart = document.getElementById('btn-fechar-carrinho');
 const cartItemsContainer = document.getElementById('cart-items');
 const cartTotalElement = document.getElementById('cart-total');
 const btnCheckout = document.getElementById('btn-checkout');
+const feedbackCarrinho = document.getElementById('feedback-carrinho');
+
+function definirFeedbackCarrinho(mensagem, ehAlerta = false) {
+    if (!feedbackCarrinho) return;
+    feedbackCarrinho.textContent = mensagem;
+    feedbackCarrinho.classList.toggle('alerta', ehAlerta);
+}
 
 function abrirCarrinho() {
     if (cartModal && cartOverlay) {
         cartModal.classList.add('aberto');
         cartOverlay.classList.add('aberto');
+        cartModal.setAttribute('aria-hidden', 'false');
+        if (btnAbrirCart) {
+            btnAbrirCart.setAttribute('aria-expanded', 'true');
+        }
     }
 }
 
@@ -67,6 +87,10 @@ function fecharCarrinho() {
     if (cartModal && cartOverlay) {
         cartModal.classList.remove('aberto');
         cartOverlay.classList.remove('aberto');
+        cartModal.setAttribute('aria-hidden', 'true');
+        if (btnAbrirCart) {
+            btnAbrirCart.setAttribute('aria-expanded', 'false');
+        }
     }
 }
 
@@ -82,16 +106,24 @@ if (cartOverlay) {
     cartOverlay.addEventListener('click', fecharCarrinho);
 }
 
+document.addEventListener('keydown', (evento) => {
+    if (evento.key === 'Escape' && cartModal && cartModal.classList.contains('aberto')) {
+        fecharCarrinho();
+    }
+});
+
 function alterarQuantidade(index, delta) {
+    if (!carrinho[index]) return;
     carrinho[index].quantidade += delta;
     if (carrinho[index].quantidade <= 0) {
         carrinho.splice(index, 1);
     }
+    definirFeedbackCarrinho('');
     atualizarCarrinho();
 }
 
 function atualizarCarrinho() {
-    localStorage.setItem('carrinho_caffved', JSON.stringify(carrinho));
+    localStorage.setItem('carrinho_coffved', JSON.stringify(carrinho));
 
     const totalItens = carrinho.reduce((soma, item) => soma + item.quantidade, 0);
     if (cartCount) {
@@ -141,6 +173,7 @@ function atualizarCarrinho() {
         btnMenos.type = 'button';
         btnMenos.className = 'btn-qtd';
         btnMenos.textContent = '-';
+        btnMenos.setAttribute('aria-label', `Diminuir quantidade de ${item.nome}`);
         btnMenos.addEventListener('click', () => alterarQuantidade(index, -1));
 
         const qtdSpan = document.createElement('span');
@@ -150,6 +183,7 @@ function atualizarCarrinho() {
         btnMais.type = 'button';
         btnMais.className = 'btn-qtd';
         btnMais.textContent = '+';
+        btnMais.setAttribute('aria-label', `Aumentar quantidade de ${item.nome}`);
         btnMais.addEventListener('click', () => alterarQuantidade(index, 1));
 
         controles.appendChild(btnMenos);
@@ -187,6 +221,7 @@ botoesComprar.forEach((botao) => {
             carrinho.push({ id, nome, preco, img, quantidade: 1 });
         }
 
+        definirFeedbackCarrinho(`${nome} adicionado ao carrinho.`);
         atualizarCarrinho();
         abrirCarrinho();
     });
@@ -195,13 +230,12 @@ botoesComprar.forEach((botao) => {
 if (btnCheckout) {
     btnCheckout.addEventListener('click', () => {
         if (carrinho.length === 0) {
-            alert('Adicione itens ao carrinho antes de finalizar!');
+            definirFeedbackCarrinho('Adicione itens ao carrinho antes de finalizar.', true);
             return;
         }
-        alert('Pedido finalizado com sucesso! Caffved preparando seu pedido.');
         carrinho = [];
         atualizarCarrinho();
-        fecharCarrinho();
+        definirFeedbackCarrinho('Pedido finalizado com sucesso! COFFVED preparando seu pedido.');
     });
 }
 

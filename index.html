@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="pt-br">
+<html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Caffved - Coffee && Code</title>
+    <title>COFFVED — Coffee &amp;&amp; Code</title>
     <link rel="icon" href="./icons/favicon.ico" type="image/x-icon">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -11,24 +11,26 @@
     <link rel="stylesheet" href="./css/style.css">
 </head>
 <body>
+    <a class="pular-conteudo" href="#conteudo-principal">Ir para o conteúdo principal</a>
+
     <header>
         <div class="nav-container">
             <a href="index.html" class="logo-link">
-                <div class="logo">Caffved <span>{ coffee: &&; code: true; }</span></div>
+                <div class="logo">COFFVED <span>{ coffee: &amp;&amp;; code: true; }</span></div>
             </a>
-            <nav>
-                <a href="index.html" class="ativo">Início</a>
+            <nav aria-label="Navegação principal">
+                <a href="index.html" class="ativo" aria-current="page">Início</a>
                 <a href="bebidas.html">Bebidas</a>
                 <a href="sobremesas.html">Sobremesas</a>
                 <a href="contato.html">Contato</a>
-                <button type="button" class="carrinho-header" id="btn-abrir-carrinho">
-                    🛒 Carrinho <span class="carrinho-contador" id="cart-count">0</span>
+                <button type="button" class="carrinho-header" id="btn-abrir-carrinho" aria-expanded="false" aria-controls="cart-modal">
+                    Carrinho <span class="carrinho-contador" id="cart-count">0</span>
                 </button>
             </nav>
         </div>
     </header>
 
-    <main>
+    <main id="conteudo-principal">
         <section class="carrossel" aria-label="Promoções do Dia">
             <div class="slides">
                 <div class="slide ativo">
@@ -59,38 +61,38 @@
                     </div>
                 </div>
             </div>
-            <button type="button" class="carrossel-btn anterior" aria-label="Anterior">&#10094;</button>
-            <button type="button" class="carrossel-btn proximo" aria-label="Próximo">&#10095;</button>
+            <button type="button" class="carrossel-btn anterior" aria-label="Promoção anterior">&#10094;</button>
+            <button type="button" class="carrossel-btn proximo" aria-label="Próxima promoção">&#10095;</button>
         </section>
 
-        <section class="hero-caffevd">
+        <section class="hero-coffved">
             <div>
-                <h2>Bem-vindos à Caffved!</h2>
+                <h2>Bem-vindos à COFFVED!</h2>
                 <p>O ponto de encontro oficial dos desenvolvedores e profissionais de tecnologia.</p>
                 <p>Aqui, o café é de especialidade, a conexão é rápida e o ambiente foi pensado para estudar, conversar e construir projetos com conforto.</p>
             </div>
-            <img class="capa-original" src="./imagens/capacafe.png" alt="Ambiente interno da cafeteria Caffved - Coffee && Code">
+            <img class="capa-original" src="./imagens/capacafe.png" alt="Ambiente interno da cafeteria COFFVED — Coffee &amp;&amp; Code">
         </section>
 
         <section>
             <h2>Navegue pelas Categorias</h2>
             <div class="categorias-grid">
-                <div class="card-categoria">
+                <article class="card-categoria">
                     <h3>Cafés e Bebidas</h3>
                     <p>Espressos, cafés pretos, lattes, chocolates quentes, chás e pão de queijo para manter o foco.</p>
                     <a href="bebidas.html" class="btn-categoria">Ver Bebidas</a>
-                </div>
-                <div class="card-categoria">
+                </article>
+                <article class="card-categoria">
                     <h3>Sobremesas</h3>
                     <p>Tortas, cheesecakes, brownies e mousses preparados na hora.</p>
                     <a href="sobremesas.html" class="btn-categoria">Ver Sobremesas</a>
-                </div>
+                </article>
             </div>
         </section>
     </main>
 
     <div class="carrinho-overlay" id="cart-overlay"></div>
-    <aside class="carrinho-modal" id="cart-modal" aria-label="Seu carrinho de compras">
+    <aside class="carrinho-modal" id="cart-modal" aria-label="Seu carrinho de compras" aria-hidden="true">
         <div class="carrinho-header-modal">
             <h3>Seu Carrinho</h3>
             <button type="button" class="btn-fechar-carrinho" id="btn-fechar-carrinho" aria-label="Fechar carrinho">&times;</button>
@@ -99,6 +101,7 @@
             <p class="carrinho-vazio">Seu carrinho está vazio.</p>
         </div>
         <div class="carrinho-total-box">
+            <p class="feedback-carrinho" id="feedback-carrinho" aria-live="polite"></p>
             <div class="carrinho-total-linha">
                 <span>Total:</span>
                 <span id="cart-total">R$ 0,00</span>
@@ -110,16 +113,16 @@
     <footer>
         <div class="footer-container">
             <div>
-                <h3>Caffved - Coffee && Code</h3>
+                <h3>COFFVED — Coffee &amp;&amp; Code</h3>
                 <address>
-                    Rua das Ilusões, 144 - Bairro das Ilusões<br>
+                    Rua das Ilusões, 144 — Bairro das Ilusões<br>
                     CEP: 50000-000<br>
                     Contato: (81) 98847-2835
                 </address>
             </div>
             <div>
                 <p>Horário: Segunda a Sábado, das 8h às 18h.</p>
-                <p>Caffved &copy; Projeto Educacional Senac.</p>
+                <p>COFFVED &copy; Projeto Educacional SENAC.</p>
             </div>
         </div>
     </footer>
