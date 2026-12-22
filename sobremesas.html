@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Sobremesas — COFFVED</title>
+    <title>Sobremesas &amp; Lanches — COFFVED</title>
     <link rel="icon" href="./icons/favicon.ico" type="image/x-icon">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -16,24 +16,31 @@
     <header>
         <div class="nav-container">
             <a href="index.html" class="logo-link">
-                <div class="logo">COFFVED <span>{ coffee: &amp;&amp;; code: true; }</span></div>
+                <div class="logo">
+                    <img src="./imagens/logo-coffved.png" alt="Logo COFFVED" class="logo-img">
+                    COFFVED <span>{ coffee: &amp;&amp;; code: true; }</span>
+                </div>
             </a>
-            <nav aria-label="Navegação principal">
-                <a href="index.html">Início</a>
-                <a href="bebidas.html">Bebidas</a>
-                <a href="sobremesas.html" class="ativo" aria-current="page">Sobremesas</a>
-                <a href="contato.html">Contato</a>
+            <div class="menu-grupo">
+                <nav aria-label="Navegação principal">
+                    <a href="index.html">Início</a>
+                    <a href="promocoes.html">Promoções</a>
+                    <a href="bebidas.html">Bebidas</a>
+                    <a href="sobremesas.html" class="ativo" aria-current="page">Sobremesas &amp; Lanches</a>
+                    <a href="montar-cafe.html">Monte seu Café</a>
+                    <a href="contato.html">Contato</a>
+                </nav>
                 <button type="button" class="carrinho-header" id="btn-abrir-carrinho" aria-expanded="false" aria-controls="cart-modal">
                     Carrinho <span class="carrinho-contador" id="cart-count">0</span>
                 </button>
-            </nav>
+            </div>
         </div>
     </header>
 
     <main id="conteudo-principal">
         <section>
-            <h1>Sobremesas</h1>
-            <p class="subtitulo-pagina">Doces e sobremesas artesanais para dar aquela pausa merecida no código.</p>
+            <h1>Sobremesas &amp; Lanches</h1>
+            <p class="subtitulo-pagina">Doces artesanais e acompanhamentos quentinhos para a sua pausa.</p>
 
             <div class="grade-produtos">
                 <article class="card-produto" data-id="s1" data-nome="Torta de Chocolate" data-preco="15.00" data-img="./imagens/tortadechocolate.png">
@@ -95,6 +102,18 @@
                         <button type="button" class="btn-comprar">Adicionar ao Carrinho</button>
                     </div>
                 </article>
+
+                <article class="card-produto" data-id="b7" data-nome="Pão de Queijo" data-preco="9.00" data-img="./imagens/paodequeijo.png">
+                    <div>
+                        <img class="foto-item" src="./imagens/paodequeijo.png" alt="Porção de Pão de Queijo quentinho">
+                        <h4>Pão de Queijo</h4>
+                        <p>Clássico quentinho com casquinha leve e interior macio.</p>
+                    </div>
+                    <div>
+                        <span class="preco">R$ 9,00</span>
+                        <button type="button" class="btn-comprar">Adicionar ao Carrinho</button>
+                    </div>
+                </article>
             </div>
         </section>
     </main>
@@ -123,14 +142,13 @@
             <div>
                 <h3>COFFVED — Coffee &amp;&amp; Code</h3>
                 <address>
-                    Rua das Ilusões, 144 — Bairro das Ilusões<br>
-                    CEP: 50000-000<br>
+                    Av. Rio Branco, 152 - Recife, PE, 50030-310<br>
                     Contato: (81) 98847-2835
                 </address>
             </div>
             <div>
-                <p>Horário: Segunda a Sábado, das 8h às 18h.</p>
-                <p>COFFVED &copy; Projeto Educacional SENAC.</p>
+                <p>Horário: Segunda a Sábado, das 6h às 23h.</p>
+                <p>COFFVED &copy; Todos os direitos reservados.</p>
             </div>
         </div>
     </footer>

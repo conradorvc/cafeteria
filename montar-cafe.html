@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Monte seu Café — COFFVED</title>
+    <link rel="icon" href="./icons/favicon.ico" type="image/x-icon">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+    <a class="pular-conteudo" href="#conteudo-principal">Ir para o conteúdo principal</a>
+
+    <header>
+        <div class="nav-container">
+            <a href="index.html" class="logo-link">
+                <div class="logo">
+                    <img src="./imagens/logo-coffved.png" alt="Logo COFFVED" class="logo-img">
+                    COFFVED <span>{ coffee: &amp;&amp;; code: true; }</span>
+                </div>
+            </a>
+            <div class="menu-grupo">
+                <nav aria-label="Navegação principal">
+                    <a href="index.html">Início</a>
+                    <a href="promocoes.html">Promoções</a>
+                    <a href="bebidas.html">Bebidas</a>
+                    <a href="sobremesas.html">Sobremesas &amp; Lanches</a>
+                    <a href="montar-cafe.html" class="ativo" aria-current="page">Monte seu Café</a>
+                    <a href="contato.html">Contato</a>
+                </nav>
+                <button type="button" class="carrinho-header" id="btn-abrir-carrinho" aria-expanded="false" aria-controls="cart-modal">
+                    Carrinho <span class="carrinho-contador" id="cart-count">0</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main id="conteudo-principal">
+        <section class="construtor-section">
+            <h1>Monte seu Café</h1>
+            <p class="subtitulo-pagina">Escolha cada camada do seu jeito, veja o copo ganhando forma em tempo real e adicione ao pedido.</p>
+
+            <div class="barra-progresso-wrap" aria-label="Progresso da montagem">
+                <div class="barra-progresso-topo">
+                    <span id="builder-progresso-texto">5 etapas disponíveis</span>
+                    <span id="builder-apelido" class="apelido-cafe">Seu café: Em construção...</span>
+                </div>
+                <div class="barra-progresso">
+                    <div class="barra-progresso-fill" id="builder-progresso-fill"></div>
+                </div>
+            </div>
+
+            <div class="construtor-grid">
+                <div class="copo-palco">
+                    <div class="copo-visual" id="copo-visual" data-tamanho="medio" aria-live="polite">
+                        <div class="copo-cobertura" id="camada-cobertura"></div>
+                        <div class="copo-corpo">
+                            <div class="camada camada-sabor" id="camada-sabor"></div>
+                            <div class="camada camada-leite" id="camada-leite"></div>
+                            <div class="camada camada-base" id="camada-base"></div>
+                        </div>
+                        <div class="copo-faixa">COFFVED</div>
+                    </div>
+
+                    <div class="resumo-cafe-card">
+                        <h3>Resumo da sua criação</h3>
+                        <ul class="resumo-lista" id="builder-resumo-lista">
+                            <li><strong>Tamanho:</strong> <span id="res-tamanho">Médio (300ml)</span></li>
+                            <li><strong>Base:</strong> <span id="res-base">Expresso</span></li>
+                            <li><strong>Leite:</strong> <span id="res-leite">Integral</span></li>
+                            <li><strong>Sabor:</strong> <span id="res-sabor">Puro (sem xarope)</span></li>
+                            <li><strong>Cobertura:</strong> <span id="res-cobertura">Nenhuma</span></li>
+                        </ul>
+
+                        <div class="resumo-preco-linha">
+                            <span>Total da bebida:</span>
+                            <strong id="builder-preco">R$ 12,00</strong>
+                        </div>
+
+                        <button type="button" class="btn-comprar" id="btn-adicionar-custom">
+                            Adicionar meu café ao carrinho
+                        </button>
+                        <button type="button" class="btn-reset-custom" id="btn-reset-custom">
+                            Recomeçar do zero
+                        </button>
+                        <p class="feedback-builder" id="feedback-builder" aria-live="polite"></p>
+                    </div>
+                </div>
+
+                <div class="etapas-painel">
+                    <div class="etapa-bloco" data-etapa="1">
+                        <h2>1. Escolha o tamanho</h2>
+                        <div class="opcoes-grid">
+                            <button type="button" class="opcao-btn" data-grupo="tamanho" data-valor="pequeno" data-label="Pequeno (200ml)" data-preco="0">
+                                <span>Pequeno</span>
+                                <small>200ml • Base</small>
+                            </button>
+                            <button type="button" class="opcao-btn ativo" data-grupo="tamanho" data-valor="medio" data-label="Médio (300ml)" data-preco="4">
+                                <span>Médio</span>
+                                <small>300ml • +R$ 4,00</small>
+                            </button>
+                            <button type="button" class="opcao-btn" data-grupo="tamanho" data-valor="grande" data-label="Grande (450ml)" data-preco="7">
+                                <span>Grande</span>
+                                <small>450ml • +R$ 7,00</small>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="etapa-bloco" data-etapa="2">
+                        <h2>2. Escolha a base</h2>
+                        <div class="opcoes-grid">
+                            <button type="button" class="opcao-btn ativo" data-grupo="base" data-valor="expresso" data-label="Expresso" data-cor="#3b2314" data-preco="8">
+                                <span>Expresso</span>
+                                <small>Intenso • R$ 8,00</small>
+                            </button>
+                            <button type="button" class="opcao-btn" data-grupo="base" data-valor="coado" data-label="Café Coado" data-cor="#5c361e" data-preco="7">
+                                <span>Café Coado</span>
+                                <small>Equilibrado • R$ 7,00</small>
+                            </button>
+                            <button type="button" class="opcao-btn" data-grupo="base" data-valor="chocolate" data-label="Chocolate" data-cor="#4a2810" data-preco="10">
+                                <span>Chocolate</span>
+                                <small>Cremoso • R$ 10,00</small>
+                            </button>
+                            <button type="button" class="opcao-btn" data-grupo="base" data-valor="cha" data-label="Chá Preto" data-cor="#8a4b20" data-preco="7">
+                                <span>Chá Preto</span>
+                                <small>Leve • R$ 7,00</small>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="etapa-bloco" data-etapa="3">
+                        <h2>3. Leite ou líquido</h2>
+                        <div class="opcoes-grid">
+                            <button type="button" class="opcao-btn ativo" data-grupo="leite" data-valor="integral" data-label="Integral" data-cor="#f5eadc" data-preco="0">
+                                <span>Integral</span>
+                                <small>Clássico • +R$ 0,00</small>
+                            </button>
+                            <button type="button" class="opcao-btn" data-grupo="leite" data-valor="sem-lactose" data-label="Sem lactose" data-cor="#f2e4cf" data-preco="2">
+                                <span>Sem lactose</span>
+                                <small>Leve • +R$ 2,00</small>
+                            </button>
+                            <button type="button" class="opcao-btn" data-grupo="leite" data-valor="aveia" data-label="Leite de aveia" data-cor="#e6d3b3" data-preco="4">
+                                <span>Aveia</span>
+                                <small>Vegetal • +R$ 4,00</small>
+                            </button>
+                            <button type="button" class="opcao-btn" data-grupo="leite" data-valor="sem-leite" data-label="Sem leite" data-cor="transparent" data-preco="0">
+                                <span>Sem leite</span>
+                                <small>Puro • +R$ 0,00</small>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="etapa-bloco" data-etapa="4">
+                        <h2>4. Sabor ou xarope</h2>
+                        <div class="opcoes-grid">
+                            <button type="button" class="opcao-btn ativo" data-grupo="sabor" data-valor="puro" data-label="Puro (sem xarope)" data-cor="transparent" data-preco="0">
+                                <span>Puro</span>
+                                <small>Sem xarope • +R$ 0,00</small>
+                            </button>
+                            <button type="button" class="opcao-btn" data-grupo="sabor" data-valor="baunilha" data-label="Baunilha" data-cor="#f3d28f" data-preco="3">
+                                <span>Baunilha</span>
+                                <small>Doce suave • +R$ 3,00</small>
+                            </button>
+                            <button type="button" class="opcao-btn" data-grupo="sabor" data-valor="caramelo" data-label="Caramelo" data-cor="#c97a2b" data-preco="3">
+                                <span>Caramelo</span>
+                                <small>Tostado • +R$ 3,00</small>
+                            </button>
+                            <button type="button" class="opcao-btn" data-grupo="sabor" data-valor="canela" data-label="Canela" data-cor="#9b5a2e" data-preco="2">
+                                <span>Canela</span>
+                                <small>Aromático • +R$ 2,00</small>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="etapa-bloco" data-etapa="5">
+                        <h2>5. Cobertura extra</h2>
+                        <div class="opcoes-grid">
+                            <button type="button" class="opcao-btn ativo" data-grupo="cobertura" data-valor="nenhuma" data-label="Nenhuma" data-preco="0">
+                                <span>Nenhuma</span>
+                                <small>Clássico • +R$ 0,00</small>
+                            </button>
+                            <button type="button" class="opcao-btn" data-grupo="cobertura" data-valor="chantilly" data-label="Chantilly" data-preco="3">
+                                <span>Chantilly</span>
+                                <small>Fofinho • +R$ 3,00</small>
+                            </button>
+                            <button type="button" class="opcao-btn" data-grupo="cobertura" data-valor="calda" data-label="Calda de chocolate" data-preco="3">
+                                <span>Calda</span>
+                                <small>Chocolate • +R$ 3,00</small>
+                            </button>
+                            <button type="button" class="opcao-btn" data-grupo="cobertura" data-valor="granulado" data-label="Granulado" data-preco="2">
+                                <span>Granulado</span>
+                                <small>Crocante • +R$ 2,00</small>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <div class="carrinho-overlay" id="cart-overlay"></div>
+    <aside class="carrinho-modal" id="cart-modal" aria-label="Seu carrinho de compras" aria-hidden="true">
+        <div class="carrinho-header-modal">
+            <h3>Seu Carrinho</h3>
+            <button type="button" class="btn-fechar-carrinho" id="btn-fechar-carrinho" aria-label="Fechar carrinho">&times;</button>
+        </div>
+        <div class="carrinho-itens" id="cart-items">
+            <p class="carrinho-vazio">Seu carrinho está vazio.</p>
+        </div>
+        <div class="carrinho-total-box">
+            <p class="feedback-carrinho" id="feedback-carrinho" aria-live="polite"></p>
+            <div class="carrinho-total-linha">
+                <span>Total:</span>
+                <span id="cart-total">R$ 0,00</span>
+            </div>
+            <button type="button" class="btn-finalizar" id="btn-checkout">Finalizar Pedido</button>
+        </div>
+    </aside>
+
+    <footer>
+        <div class="footer-container">
+            <div>
+                <h3>COFFVED — Coffee &amp;&amp; Code</h3>
+                <address>
+                    Av. Rio Branco, 152 - Recife, PE, 50030-310<br>
+                    Contato: (81) 98847-2835
+                </address>
+            </div>
+            <div>
+                <p>Horário: Segunda a Sábado, das 6h às 23h.</p>
+                <p>COFFVED &copy; Todos os direitos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="./js/script.js"></script>
+</body>
+</html>

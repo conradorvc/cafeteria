@@ -16,17 +16,24 @@
     <header>
         <div class="nav-container">
             <a href="index.html" class="logo-link">
-                <div class="logo">COFFVED <span>{ coffee: &amp;&amp;; code: true; }</span></div>
+                <div class="logo">
+                    <img src="./imagens/logo-coffved.png" alt="Logo COFFVED" class="logo-img">
+                    COFFVED <span>{ coffee: &amp;&amp;; code: true; }</span>
+                </div>
             </a>
-            <nav aria-label="Navegação principal">
-                <a href="index.html" class="ativo" aria-current="page">Início</a>
-                <a href="bebidas.html">Bebidas</a>
-                <a href="sobremesas.html">Sobremesas</a>
-                <a href="contato.html">Contato</a>
+            <div class="menu-grupo">
+                <nav aria-label="Navegação principal">
+                    <a href="index.html" class="ativo" aria-current="page">Início</a>
+                    <a href="promocoes.html">Promoções</a>
+                    <a href="bebidas.html">Bebidas</a>
+                    <a href="sobremesas.html">Sobremesas &amp; Lanches</a>
+                    <a href="montar-cafe.html">Monte seu Café</a>
+                    <a href="contato.html">Contato</a>
+                </nav>
                 <button type="button" class="carrinho-header" id="btn-abrir-carrinho" aria-expanded="false" aria-controls="cart-modal">
                     Carrinho <span class="carrinho-contador" id="cart-count">0</span>
                 </button>
-            </nav>
+            </div>
         </div>
     </header>
 
@@ -34,31 +41,46 @@
         <section class="carrossel" aria-label="Promoções do Dia">
             <div class="slides">
                 <div class="slide ativo">
-                    <img src="./imagens/cafeexpresso.png" alt="Café expresso com brownie">
-                    <div class="slide-conteudo">
-                        <span class="badge-promo">Combo Debugger</span>
-                        <h2>Expresso + Brownie com Calda</h2>
-                        <p>A energia que faltava para resolver aquele bug persistente.</p>
-                        <span class="preco-promo">R$ 19,90</span>
-                    </div>
+                    <a href="promocoes.html#combo-debugger" class="slide-link">
+                        <img src="./imagens/cafeexpresso.png" alt="Café expresso com brownie">
+                        <div class="slide-conteudo">
+                            <span class="badge-promo">Combo Debugger</span>
+                            <h2>Expresso + Brownie com Calda</h2>
+                            <p>A energia que faltava para resolver aquele bug persistente.</p>
+                            <div class="slide-rodape">
+                                <span class="preco-promo">R$ 19,90</span>
+                                <span class="cta-promo">Ver na aba Promoções →</span>
+                            </div>
+                        </div>
+                    </a>
                 </div>
                 <div class="slide">
-                    <img src="./imagens/cafelatte.png" alt="Café Latte com fatia de torta de limão">
-                    <div class="slide-conteudo">
-                        <span class="badge-promo">Git Push Combo</span>
-                        <h2>Café Latte + Torta de Limão</h2>
-                        <p>Comemore o deploy de hoje com a nossa combinação mais pedida.</p>
-                        <span class="preco-promo">R$ 28,00</span>
-                    </div>
+                    <a href="promocoes.html#git-push-combo" class="slide-link">
+                        <img src="./imagens/cafelatte.png" alt="Café Latte com fatia de torta de limão">
+                        <div class="slide-conteudo">
+                            <span class="badge-promo">Git Push Combo</span>
+                            <h2>Café Latte + Torta de Limão</h2>
+                            <p>Comemore o deploy de hoje com a nossa combinação mais pedida.</p>
+                            <div class="slide-rodape">
+                                <span class="preco-promo">R$ 28,00</span>
+                                <span class="cta-promo">Ver na aba Promoções →</span>
+                            </div>
+                        </div>
+                    </a>
                 </div>
                 <div class="slide">
-                    <img src="./imagens/chocolatequente.png" alt="Chocolate Quente com torta de chocolate">
-                    <div class="slide-conteudo">
-                        <span class="badge-promo">Hackathon Break</span>
-                        <h2>Chocolate Quente + Torta de Chocolate</h2>
-                        <p>Combustível ideal para as longas sessões de desenvolvimento.</p>
-                        <span class="preco-promo">R$ 25,00</span>
-                    </div>
+                    <a href="promocoes.html#hackathon-break" class="slide-link">
+                        <img src="./imagens/chocolatequente.png" alt="Chocolate Quente com torta de chocolate">
+                        <div class="slide-conteudo">
+                            <span class="badge-promo">Hackathon Break</span>
+                            <h2>Chocolate Quente + Torta de Chocolate</h2>
+                            <p>Combustível ideal para as longas sessões de desenvolvimento.</p>
+                            <div class="slide-rodape">
+                                <span class="preco-promo">R$ 25,00</span>
+                                <span class="cta-promo">Ver na aba Promoções →</span>
+                            </div>
+                        </div>
+                    </a>
                 </div>
             </div>
             <button type="button" class="carrossel-btn anterior" aria-label="Promoção anterior">&#10094;</button>
@@ -67,11 +89,36 @@
 
         <section class="hero-coffved">
             <div>
+                <span class="selo-hero">Recife, PE • Espaço Aberto &amp; Inclusivo</span>
                 <h2>Bem-vindos à COFFVED!</h2>
-                <p>O ponto de encontro oficial dos desenvolvedores e profissionais de tecnologia.</p>
-                <p>Aqui, o café é de especialidade, a conexão é rápida e o ambiente foi pensado para estudar, conversar e construir projetos com conforto.</p>
+                <p>Um espaço acolhedor para todos os públicos: desenvolvedores, estudantes, famílias, amigos e quem busca um café especial com conforto e respeito.</p>
+                <ul class="lista-beneficios">
+                    <li>Ambiente acessível</li>
+                    <li>Espaço seguro e inclusivo</li>
+                    <li>Wi-Fi rápido e tomadas</li>
+                </ul>
+                <div class="acoes-hero">
+                    <a href="promocoes.html" class="btn-destaque">Explorar Promoções</a>
+                    <a href="bebidas.html" class="btn-secundario-escuro">Ver Bebidas</a>
+                </div>
             </div>
-            <img class="capa-original" src="./imagens/capacafe.png" alt="Ambiente interno da cafeteria COFFVED — Coffee &amp;&amp; Code">
+
+            <div class="mini-carrossel" aria-label="Fotos do espaço COFFVED">
+                <div class="mini-slide ativo">
+                    <img class="capa-original" src="./imagens/capacafe.png" alt="Ambiente interno acolhedor da cafeteria COFFVED">
+                    <span class="mini-legenda">Espaço interno acolhedor</span>
+                </div>
+                <div class="mini-slide">
+                    <img class="capa-original" src="./imagens/fachada.png" alt="Fachada inclusiva da cafeteria COFFVED">
+                    <span class="mini-legenda">Fachada e acesso livre</span>
+                </div>
+                <div class="mini-slide">
+                    <img class="capa-original" src="./imagens/acessibilidade.png" alt="Ambiente acessível e inclusivo para todos os públicos">
+                    <span class="mini-legenda">Acessibilidade e respeito</span>
+                </div>
+                <button type="button" class="mini-btn mini-anterior" aria-label="Foto anterior do espaço">&#10094;</button>
+                <button type="button" class="mini-btn mini-proximo" aria-label="Próxima foto do espaço">&#10095;</button>
+            </div>
         </section>
 
         <section>
@@ -79,13 +126,13 @@
             <div class="categorias-grid">
                 <article class="card-categoria">
                     <h3>Cafés e Bebidas</h3>
-                    <p>Espressos, cafés pretos, lattes, chocolates quentes, chás e pão de queijo para manter o foco.</p>
+                    <p>Espressos, cafés pretos, lattes, chocolates quentes e chás para manter o foco.</p>
                     <a href="bebidas.html" class="btn-categoria">Ver Bebidas</a>
                 </article>
                 <article class="card-categoria">
-                    <h3>Sobremesas</h3>
-                    <p>Tortas, cheesecakes, brownies e mousses preparados na hora.</p>
-                    <a href="sobremesas.html" class="btn-categoria">Ver Sobremesas</a>
+                    <h3>Sobremesas &amp; Lanches</h3>
+                    <p>Tortas, cheesecakes, brownies, mousses e pão de queijo quentinho.</p>
+                    <a href="sobremesas.html" class="btn-categoria">Ver Sobremesas &amp; Lanches</a>
                 </article>
             </div>
         </section>
@@ -115,14 +162,13 @@
             <div>
                 <h3>COFFVED — Coffee &amp;&amp; Code</h3>
                 <address>
-                    Rua das Ilusões, 144 — Bairro das Ilusões<br>
-                    CEP: 50000-000<br>
+                    Av. Rio Branco, 152 - Recife, PE, 50030-310<br>
                     Contato: (81) 98847-2835
                 </address>
             </div>
             <div>
-                <p>Horário: Segunda a Sábado, das 8h às 18h.</p>
-                <p>COFFVED &copy; Projeto Educacional SENAC.</p>
+                <p>Horário: Segunda a Sábado, das 6h às 23h.</p>
+                <p>COFFVED &copy; Todos os direitos reservados.</p>
             </div>
         </div>
     </footer>

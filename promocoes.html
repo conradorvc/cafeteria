@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Promoções — COFFVED</title>
+    <link rel="icon" href="./icons/favicon.ico" type="image/x-icon">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+    <a class="pular-conteudo" href="#conteudo-principal">Ir para o conteúdo principal</a>
+
+    <header>
+        <div class="nav-container">
+            <a href="index.html" class="logo-link">
+                <div class="logo">
+                    <img src="./imagens/logo-coffved.png" alt="Logo COFFVED" class="logo-img">
+                    COFFVED <span>{ coffee: &amp;&amp;; code: true; }</span>
+                </div>
+            </a>
+            <div class="menu-grupo">
+                <nav aria-label="Navegação principal">
+                    <a href="index.html">Início</a>
+                    <a href="promocoes.html" class="ativo" aria-current="page">Promoções</a>
+                    <a href="bebidas.html">Bebidas</a>
+                    <a href="sobremesas.html">Sobremesas &amp; Lanches</a>
+                    <a href="montar-cafe.html">Monte seu Café</a>
+                    <a href="contato.html">Contato</a>
+                </nav>
+                <button type="button" class="carrinho-header" id="btn-abrir-carrinho" aria-expanded="false" aria-controls="cart-modal">
+                    Carrinho <span class="carrinho-contador" id="cart-count">0</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main id="conteudo-principal">
+        <section>
+            <h1>Promoções e Combos</h1>
+            <p class="subtitulo-pagina">Combinações prontas com as duas opções à mostra para você escolher sem dúvida.</p>
+
+            <div class="grade-produtos">
+                <article id="combo-debugger" class="card-produto" data-id="p1" data-nome="Combo Debugger (Expresso + Brownie)" data-preco="19.90" data-img="./imagens/cafeexpresso.png">
+                    <div>
+                        <div class="combo-imagens">
+                            <img src="./imagens/cafeexpresso.png" alt="Café Expresso">
+                            <img src="./imagens/brownie.png" alt="Brownie com calda">
+                        </div>
+                        <h4>Combo Debugger</h4>
+                        <p>Café expresso artesanal + brownie com calda quente.</p>
+                    </div>
+                    <div>
+                        <span class="preco">R$ 19,90</span>
+                        <button type="button" class="btn-comprar">Adicionar ao Carrinho</button>
+                    </div>
+                </article>
+
+                <article id="git-push-combo" class="card-produto" data-id="p2" data-nome="Git Push Combo (Latte + Torta de Limão)" data-preco="28.00" data-img="./imagens/cafelatte.png">
+                    <div>
+                        <div class="combo-imagens">
+                            <img src="./imagens/cafelatte.png" alt="Café Latte">
+                            <img src="./imagens/tortadelimao.png" alt="Fatia de torta de limão">
+                        </div>
+                        <h4>Git Push Combo</h4>
+                        <p>Café Latte cremoso + fatia de torta de limão.</p>
+                    </div>
+                    <div>
+                        <span class="preco">R$ 28,00</span>
+                        <button type="button" class="btn-comprar">Adicionar ao Carrinho</button>
+                    </div>
+                </article>
+
+                <article id="hackathon-break" class="card-produto" data-id="p3" data-nome="Hackathon Break (Chocolate + Torta)" data-preco="25.00" data-img="./imagens/chocolatequente.png">
+                    <div>
+                        <div class="combo-imagens">
+                            <img src="./imagens/chocolatequente.png" alt="Chocolate quente">
+                            <img src="./imagens/tortadechocolate.png" alt="Fatia de torta de chocolate">
+                        </div>
+                        <h4>Hackathon Break</h4>
+                        <p>Chocolate quente encorpado + fatia de torta de chocolate.</p>
+                    </div>
+                    <div>
+                        <span class="preco">R$ 25,00</span>
+                        <button type="button" class="btn-comprar">Adicionar ao Carrinho</button>
+                    </div>
+                </article>
+            </div>
+        </section>
+    </main>
+
+    <div class="carrinho-overlay" id="cart-overlay"></div>
+    <aside class="carrinho-modal" id="cart-modal" aria-label="Seu carrinho de compras" aria-hidden="true">
+        <div class="carrinho-header-modal">
+            <h3>Seu Carrinho</h3>
+            <button type="button" class="btn-fechar-carrinho" id="btn-fechar-carrinho" aria-label="Fechar carrinho">&times;</button>
+        </div>
+        <div class="carrinho-itens" id="cart-items">
+            <p class="carrinho-vazio">Seu carrinho está vazio.</p>
+        </div>
+        <div class="carrinho-total-box">
+            <p class="feedback-carrinho" id="feedback-carrinho" aria-live="polite"></p>
+            <div class="carrinho-total-linha">
+                <span>Total:</span>
+                <span id="cart-total">R$ 0,00</span>
+            </div>
+            <button type="button" class="btn-finalizar" id="btn-checkout">Finalizar Pedido</button>
+        </div>
+    </aside>
+
+    <footer>
+        <div class="footer-container">
+            <div>
+                <h3>COFFVED — Coffee &amp;&amp; Code</h3>
+                <address>
+                    Av. Rio Branco, 152 - Recife, PE, 50030-310<br>
+                    Contato: (81) 98847-2835
+                </address>
+            </div>
+            <div>
+                <p>Horário: Segunda a Sábado, das 6h às 23h.</p>
+                <p>COFFVED &copy; Todos os direitos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="./js/script.js"></script>
+</body>
+</html>
